@@ -174,6 +174,11 @@ A votação é organizada em quatro categorias. Selecione apenas uma opção por
         "Felippe Garrafa – Rede Bandeirantes | Série Brasil Urgente: Crescimento do crime organizado na fronteira Brasil-Bolívia (Documento Band)",
         "Jessica Natali Oliveira de Rodrigues Silva – Rede Amazônia / TV Globo | Reportagem sobre dependênci…",
         "Manuela Castro – TV Brasil / Agência Brasil | “Produtores de Rondônia defendem ferrovia para aumentar exportações”"
+      ],
+      links: [
+        "https://www.youtube.com/watch?v=QEVwMaH6n0g",
+        "",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/produtores-de-ro-apostam-que-ferrovia-vai-impulsionar-exportacoes"
       ]
     },
     estadual: {
@@ -213,6 +218,16 @@ A votação é organizada em quatro categorias. Selecione apenas uma opção por
       rotulo.htmlFor = id;
       rotulo.innerHTML = `<input type="radio" id="${id}" name="${chave}" value="${i}"><span></span>`;
       rotulo.querySelector("span").textContent = texto;
+      const link = (CATEGORIAS[chave].links || [])[i];
+      if (link) {
+        const ancora = document.createElement("a");
+        ancora.href = link;
+        ancora.target = "_blank";
+        ancora.rel = "noopener noreferrer";
+        ancora.textContent = " (link)";
+        ancora.style.color = "var(--azul)";
+        rotulo.querySelector("span").appendChild(ancora);
+      }
       contenedor.appendChild(rotulo);
     });
   });
