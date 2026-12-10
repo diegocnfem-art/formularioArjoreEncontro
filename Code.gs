@@ -4,7 +4,7 @@
 // com "Executar como: Eu" e "Quem tem acesso: Qualquer pessoa", copie a URL /exec
 // e cole na constante ENVIO_URL do index.html.
 
-const PLANILHA_ID = "1gC4fkeksHODMTVSQXzflz8TeuxWXcQAn_0Sg4wxuWTk";
+const PLANILHA_ID = "1_tpSKXKJxgUBBldzlNW3ZPPP5ojCbeUhb-LZ_U_EvM8";
 
 const CABECALHO = [
   "Data e hora",
