@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARJORE 2026 Votação Popular – Prêmio Destaques e Trabalhos de Rondônia 2026</title>
+<meta property="og:title" content="ARJORE 2026 – Votação Popular">
+<meta property="og:description" content="Vote nas categorias do Prêmio Destaques e Trabalhos de Rondônia 2026.">
+<style>
+  :root {
+    --azul: #1f3a5f;
+    --verde: #2e7d4f;
+    --fundo: #f4f6f8;
+    --cartao: #ffffff;
+    --texto: #1d1d1f;
+    --cinza: #5f6b7a;
+    --erro: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--cartao);
+    border-top: 6px solid var(--azul);
+    padding: 24px 20px 8px;
+    max-width: 760px;
+    margin: 24px auto 16px;
+    border-radius: 8px 8px 0 0;
+  }
+  header img { max-width: 320px; width: 100%; height: auto; display: block; margin-bottom: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; color: var(--azul); }
+  .intro { color: var(--texto); margin: 0 0 16px; white-space: pre-line; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 0 40px; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .categoria {
+    background: var(--cartao);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #dde3ea;
+  }
+  .categoria h2 { font-size: 1.05rem; margin: 0 0 6px; color: var(--azul); }
+  .categoria p.ajuda { margin: 0 0 14px; color: var(--cinza); font-size: 0.95rem; }
+  .opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e3e8ef;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .opcao:hover { background: #f7faf9; }
+  .opcao input { margin-top: 4px; flex-shrink: 0; }
+  .opcao span { font-size: 0.97rem; }
+  .obrigatorio { color: var(--erro); font-weight: 700; margin-left: 4px; }
+  .erro { color: var(--erro); font-size: 0.9rem; display: none; margin: 0; }
+  .categoria.invalida { border-color: var(--erro); }
+  .categoria.invalida .erro { display: block; }
+  button {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    align-self: center;
+    min-width: 220px;
+  }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .confirmacao {
+    display: none;
+    background: var(--cartao);
+    border-radius: 8px;
+    padding: 28px 20px;
+    border-left: 6px solid var(--verde);
+    margin-top: 16px;
+  }
+  .confirmacao.visivel { display: block; }
+  .confirmacao h2 { color: var(--verde); margin-top: 0; }
+  .aviso-envio { color: var(--cinza); font-size: 0.9rem; margin-top: 8px; }
+  footer { text-align: center; color: var(--cinza); font-size: 0.85rem; padding: 0 20px 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo-arjore.png" alt="ARJORE – Associação Rondonense de Jornalistas Digital" onerror="this.style.display='none'">
+  <h1>ARJORE 2026 Votação Popular – Prêmio Destaques e Trabalhos de Rondônia 2026</h1>
+  <p class="intro">A ARJORE convida você a participar da votação popular do Prêmio Destaques e Trabalhos de Rondônia 2026. Escolha uma opção em cada categoria, considerando a contribuição jornalística, o interesse público, a relevância social e o trabalho apresentado.
+
+A votação é organizada em quatro categorias. Selecione apenas uma opção por categoria. A participação popular integra o processo de reconhecimento do Prêmio ARJORE 2026.</p>
+</header>
+
+<main>
+  <form id="formulario" novalidate>
+
+    <section class="categoria" data-categoria="nacional">
+      <h2>1. Título Destaque Nacional de Jornalismo – Rondônia 2026<span class="obrigatorio">*</span></h2>
+      <p class="ajuda">Escolha a reportagem ou o trabalho jornalístico de destaque nacional relacionado a Rondônia.</p>
+      <div class="opcoes"></div>
+      <p class="erro">Escolha uma opção nesta categoria.</p>
+    </section>
+
+    <section class="categoria" data-categoria="estadual">
+      <h2>2. Título Destaque Estadual de Jornalismo – Rondônia 2026<span class="obrigatorio">*</span></h2>
+      <p class="ajuda">Escolha o trabalho jornalístico de destaque estadual.</p>
+      <div class="opcoes"></div>
+      <p class="erro">Escolha uma opção nesta categoria.</p>
+    </section>
+
+    <section class="categoria" data-categoria="cobertura">
+      <h2>3. Título Melhor Cobertura Jornalística de Rondônia – 2026<span class="obrigatorio">*</span></h2>
+      <p class="ajuda">Escolha a cobertura jornalística que deseja reconhecer.</p>
+      <div class="opcoes"></div>
+      <p class="erro">Escolha uma opção nesta categoria.</p>
+    </section>
+
+    <section class="categoria" data-categoria="institucional">
+      <h2>4. Prêmio Melhor Reportagem Institucional de Rondônia – 2026<span class="obrigatorio">*</span></h2>
+      <p class="ajuda">Escolha a reportagem institucional que considera merecedora do reconhecimento. Avalie a matéria individual, sua relevância pública e seu conteúdo.</p>
+      <div class="opcoes"></div>
+      <p class="erro">Escolha uma opção nesta categoria.</p>
+    </section>
+
+    <button type="submit" id="enviar">Enviar votação</button>
+    <p class="aviso-envio" id="aviso-envio"></p>
+  </form>
+
+  <section class="confirmacao" id="confirmacao" aria-live="polite">
+    <h2>Obrigado por participar</h2>
+    <p>Obrigado por participar da votação popular do Prêmio ARJORE 2026. Sua participação contribui para reconhecer e valorizar o jornalismo e as iniciativas de Rondônia.</p>
+  </section>
+</main>
+
+<footer>ARJORE – Associação Rondonense de Jornalistas Digital</footer>
+
+<script>
+  // ==========================================================
+  // CONFIGURAÇÃO
+  // ENVIO_URL: endereço do Apps Script que grava as respostas.
+  // Enquanto estiver vazio, o formulário não grava nada e só mostra a confirmação.
+  // ==========================================================
+  const ENVIO_URL = "";
+
+  // Opções de cada categoria. Edite os textos aqui.
+  // Textos marcados com "…" estão cortados nas imagens e devem ser completados.
+  const CATEGORIAS = {
+    nacional: {
+      titulo: "Título Destaque Nacional de Jornalismo – Rondônia 2026",
+      opcoes: [
+        "Felippe Garrafa – Rede Bandeirantes | Série Brasil Urgente: reportagens especiais sobre o crime organiz…",
+        "Jessica Natali Oliveira de Rodrigues Silva – Rede Amazônia / TV Globo | Reportagem sobre dependênci…",
+        "Manuela Castro – TV Brasil / Agência Brasil | “Produtores de RO apostam que ferrovia vai impulsionar ex…"
+      ]
+    },
+    estadual: {
+      titulo: "Título Destaque Estadual de Jornalismo – Rondônia 2026",
+      opcoes: [
+        "Jéssica Olinda – Rondonvisão / Band | Reportagem sobre medidas protetivas, acolhimento às vítimas e a…",
+        "TV Norte Rondônia – afiliada SBT | “Decisão histórica: Justiça garante tratamento em São Paulo para jov…",
+        "Cecília Pinheiro – Rede Amazônica / TV Globo | “Amazônia Que Eu Quero 2026 – Democracia na Era Digi…"
+      ]
+    },
+    cobertura: {
+      titulo: "Título Melhor Cobertura Jornalística de Rondônia – 2026",
+      opcoes: [
+        "Rede Amazônica / TV Globo – Cobertura especial da 13ª Rondônia Rural Show Internacional.",
+        "Eu Ideal – Cobertura “Rondônia Decide 2026” | Reconhecimento coletivo: Juan Pantoja, Matheus Henriq…",
+        "Rede Amazônica / TV Globo – Cobertura especial do Campeonato Rondoniense Sicredi 2026."
+      ]
+    },
+    institucional: {
+      titulo: "Prêmio Melhor Reportagem Institucional de Rondônia – 2026",
+      opcoes: [
+        "Prefeitura de Porto Velho – SEMEC | “Porto Velho registra R$ 360 milhões de superávit no segundo quad…",
+        "Governo de Rondônia – AGEVISA | “Governo de Rondônia conclui 5ª Campanha Vacinação sem Fronteir…",
+        "UNIR e Fiocruz Rondônia | “UNIR e Fiocruz Rondônia entram em rede internacional de pesquisa aprovad…"
+      ]
+    }
+  };
+
+  // Monta as opções na tela
+  document.querySelectorAll("section.categoria").forEach(secao => {
+    const chave = secao.dataset.categoria;
+    const contenedor = secao.querySelector(".opcoes");
+    CATEGORIAS[chave].opcoes.forEach((texto, i) => {
+      const id = `${chave}-${i}`;
+      const rotulo = document.createElement("label");
+      rotulo.className = "opcao";
+      rotulo.htmlFor = id;
+      rotulo.innerHTML = `<input type="radio" id="${id}" name="${chave}" value="${i}"><span></span>`;
+      rotulo.querySelector("span").textContent = texto;
+      contenedor.appendChild(rotulo);
+    });
+  });
+
+  const formulario = document.getElementById("formulario");
+  const botao = document.getElementById("enviar");
+  const aviso = document.getElementById("aviso-envio");
+  const confirmacao = document.getElementById("confirmacao");
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    // Valida: uma opção por categoria
+    let valido = true;
+    let primeiraInvalida = null;
+    document.querySelectorAll("section.categoria").forEach(secao => {
+      const marcada = secao.querySelector("input[type=radio]:checked");
+      secao.classList.toggle("invalida", !marcada);
+      if (!marcada) {
+        valido = false;
+        if (!primeiraInvalida) primeiraInvalida = secao;
+      }
+    });
+
+    if (!valido) {
+      primeiraInvalida.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const respostas = {};
+    Object.keys(CATEGORIAS).forEach(chave => {
+      const marcada = formulario.querySelector(`input[name="${chave}"]:checked`);
+      respostas[chave] = CATEGORIAS[chave].opcoes[Number(marcada.value)];
+    });
+
+    botao.disabled = true;
+    aviso.textContent = "";
+
+    if (ENVIO_URL) {
+      try {
+        await fetch(ENVIO_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            data: new Date().toISOString(),
+            ...respostas
+          })
+        });
+      } catch (erro) {
+        botao.disabled = false;
+        aviso.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
+        return;
+      }
+    } else {
+      console.info("Votação (ENVIO_URL vazio, nada foi gravado):", respostas);
+    }
+
+    formulario.style.display = "none";
+    confirmacao.classList.add("visivel");
+    confirmacao.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>
+</body>
+</html>
