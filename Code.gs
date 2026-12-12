@@ -11,7 +11,7 @@ const CABECALHO = [
   "Título Destaque Nacional de Jornalismo",
   "Título Destaque Estadual de Jornalismo",
   "Título Melhor Cobertura Jornalística",
-  "Prêmio Melhor Reportagem Institucional"
+  "Título Melhor Matéria Jornalística Institucional"
 ];
 
 // Impede que um texto enviado seja lido como fórmula na planilha
