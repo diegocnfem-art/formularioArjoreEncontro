@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ARJORE 2026 – QR Code da Votação</title>
+<link rel="icon" type="image/png" href="logo-arjore.png">
+<style>
+  :root { --ouro1:#f6d98a; --ouro2:#d9a441; --ouro3:#a8741f; --noite:#070b1c; --azul:#0e1a3d; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff;
+    background: var(--noite) url("evento-arjore.jpg") center/cover no-repeat fixed;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 16px;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(7,11,28,.72) 0%, rgba(7,11,28,.93) 75%);
+  }
+  .palco { position: relative; width: 100%; max-width: 760px; text-align: center; }
+  .ouro {
+    background: linear-gradient(180deg, var(--ouro1), var(--ouro2) 55%, var(--ouro3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cartao {
+    background: rgba(10,16,42,.78);
+    border: 1px solid rgba(217,164,65,.55);
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 0 0 4px rgba(217,164,65,.12), 0 20px 60px rgba(0,0,0,.6);
+    backdrop-filter: blur(6px);
+  }
+  .logo { max-width: 230px; width: 60%; height: auto; margin: 0 auto 10px; display: block; }
+  .selo { letter-spacing: .28em; text-transform: uppercase; font-size: .8rem; color: var(--ouro1); margin: 0 0 6px; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); margin: 0 0 4px; line-height: 1.15; font-weight: 700; }
+  .sub { font-style: italic; color: #e8dcc0; margin: 0 0 20px; font-size: clamp(1rem, 2.6vw, 1.25rem); }
+  .divisor { height: 2px; width: 55%; margin: 0 auto 22px; background: linear-gradient(90deg, transparent, var(--ouro2), transparent); }
+  .qr {
+    position: relative; width: min(70vw, 52vh, 420px); aspect-ratio: 1; margin: 0 auto;
+    background: #fff; border-radius: 14px; overflow: hidden;
+    border: 6px solid var(--ouro2);
+    box-shadow: 0 0 40px rgba(217,164,65,.45);
+  }
+  .qr img { position: absolute; width: 164.3%; left: -26.19%; top: -1.54%; max-width: none; }
+  .chamada { font-size: clamp(1.15rem, 3.4vw, 1.6rem); margin: 22px 0 4px; font-weight: 700; }
+  .apoio { color: #d9d2bd; margin: 0; font-size: clamp(.95rem, 2.4vw, 1.1rem); }
+  .link { display: inline-block; margin-top: 14px; color: var(--ouro1); font-size: .95rem; word-break: break-all; }
+
+  /* tela de senha */
+  #bloqueio .cartao { max-width: 420px; margin: 0 auto; }
+  #bloqueio p { color: #d9d2bd; margin: 0 0 16px; }
+  input[type=password] {
+    width: 100%; padding: 13px 14px; font-size: 1.05rem; text-align: center;
+    border-radius: 10px; border: 1px solid var(--ouro2); background: rgba(255,255,255,.08); color: #fff; outline: none;
+  }
+  input[type=password]:focus { box-shadow: 0 0 0 3px rgba(217,164,65,.35); }
+  button {
+    margin-top: 12px; width: 100%; padding: 13px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    border: 0; border-radius: 10px; color: #2a1c05; font-family: inherit;
+    background: linear-gradient(180deg, var(--ouro1), var(--ouro2) 60%, var(--ouro3));
+  }
+  .erro { color: #ff9a92; min-height: 1.3em; margin: 10px 0 0 !important; font-size: .95rem; }
+  #conteudo { display: none; }
+  .tela-cheia { margin-top: 14px; background: none; border: 1px solid rgba(217,164,65,.6); color: var(--ouro1); width: auto; padding: 8px 16px; font-size: .9rem; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="palco">
+
+  <section id="bloqueio">
+    <div class="cartao">
+      <img class="logo" src="logo-arjore.png" alt="ARJORE" onerror="this.style.display='none'">
+      <p class="selo">Área restrita</p>
+      <h1 class="ouro">Acesso do evento</h1>
+      <div class="divisor"></div>
+      <p>Digite a senha para exibir o QR Code da votação.</p>
+      <form id="formSenha">
+        <input type="password" id="senha" placeholder="Senha" autocomplete="off" autofocus>
+        <button type="submit">Entrar</button>
+        <p class="erro" id="erro"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="conteudo">
+    <div class="cartao">
+      <p class="selo">12º Encontro ARJORE de Comunicação</p>
+      <h1 class="ouro">Votação Popular 2026</h1>
+      <p class="sub">Prêmio Destaque Atitude e Cidadania</p>
+      <div class="divisor"></div>
+      <div class="qr"><img src="qr-votacao.jpg" alt="QR Code para acessar o formulário de votação"></div>
+      <p class="chamada ouro">Aponte a câmera do celular e vote!</p>
+      <p class="apoio">Escolha uma opção em cada categoria do Prêmio.</p>
+      <a class="link" href="./">diegocnfem-art.github.io/formularioArjoreEncontro</a><br>
+      <button class="tela-cheia" id="tela" type="button">Tela cheia</button>
+    </div>
+  </section>
+
+</div>
+<script>
+  // SHA-256 da senha. Para trocar: veja o README ou gere com
+  //   printf 'novaSenha' | sha256sum
+  const HASH_SENHA = "b1a813651b1b36e1af5910f751b39f8c7d3885f90966cf17c27c974c6dd2ea1b";
+
+  async function sha256(texto) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function liberar() {
+    document.getElementById("bloqueio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+  }
+  if (sessionStorage.getItem("arjoreQr") === HASH_SENHA) liberar();
+
+  document.getElementById("formSenha").addEventListener("submit", async e => {
+    e.preventDefault();
+    const campo = document.getElementById("senha");
+    if (await sha256(campo.value.trim()) === HASH_SENHA) {
+      sessionStorage.setItem("arjoreQr", HASH_SENHA);
+      liberar();
+    } else {
+      document.getElementById("erro").textContent = "Senha incorreta.";
+      campo.value = ""; campo.focus();
+    }
+  });
+  document.getElementById("tela").addEventListener("click", () => {
+    (document.documentElement.requestFullscreen || function(){}).call(document.documentElement);
+  });
+</script>
+</body>
+</html>
