@@ -47,3 +47,38 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
+
+// ---------------------------------------------------------------
+// Resultados (usados pelo painel resultados.html)
+// Defina a CHAVE abaixo DIRETO no editor do Apps Script (não no GitHub,
+// que é público). Ela deve ser a mesma senha digitada na tela do evento.
+// Depois: Implantar > Gerenciar implantações > editar > Nova versão > Implantar.
+// ---------------------------------------------------------------
+const CHAVE_RESULTADOS = "TROQUE_ESTA_CHAVE";
+const COLUNAS = ["nacional", "estadual", "cobertura", "institucional"];
+
+function doGet(e) {
+  const chave = e && e.parameter && e.parameter.chave;
+  if (CHAVE_RESULTADOS === "TROQUE_ESTA_CHAVE" || chave !== CHAVE_RESULTADOS) {
+    return saidaJson({ ok: false, erro: "acesso negado" });
+  }
+  const aba = SpreadsheetApp.openById(PLANILHA_ID).getSheets()[0];
+  const linhas = aba.getLastRow() > 1
+    ? aba.getRange(2, 1, aba.getLastRow() - 1, 5).getValues()
+    : [];
+  const resultado = {};
+  COLUNAS.forEach(function (nome, i) {
+    const contagem = {};
+    linhas.forEach(function (linha) {
+      let voto = String(linha[i + 1] || "").replace(/^'/, "").trim();
+      if (voto) contagem[voto] = (contagem[voto] || 0) + 1;
+    });
+    resultado[nome] = contagem;
+  });
+  return saidaJson({ ok: true, total: linhas.length, resultado: resultado });
+}
+
+function saidaJson(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}

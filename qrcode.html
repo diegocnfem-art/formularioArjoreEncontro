@@ -65,6 +65,8 @@
   }
   .erro { color: #ff9a92; min-height: 1.3em; margin: 10px 0 0 !important; font-size: .95rem; }
   #conteudo { display: none; }
+  .botao-res { display: block; width: fit-content; margin: 18px auto 0; padding: 10px 22px; border-radius: 999px; color: #2a1c05; text-decoration: none; font-weight: 700;
+    background: linear-gradient(180deg, var(--ouro1), var(--ouro2) 60%, var(--ouro3)); }
   .tela-cheia { margin-top: 14px; background: none; border: 1px solid rgba(217,164,65,.6); color: var(--ouro1); width: auto; padding: 8px 16px; font-size: .9rem; font-weight: 400; }
 </style>
 </head>
@@ -97,6 +99,7 @@
       <p class="apoio">Escolha uma opção em cada categoria do Prêmio.</p>
       <a class="link" href="./">diegocnfem-art.github.io/formularioArjoreEncontro</a><br>
       <button class="tela-cheia" id="tela" type="button">Tela cheia</button>
+      <a class="botao-res" href="resultados.html">🏆 Painel de resultados</a>
     </div>
   </section>
 
@@ -121,6 +124,7 @@
     const campo = document.getElementById("senha");
     if (await sha256(campo.value.trim()) === HASH_SENHA) {
       sessionStorage.setItem("arjoreQr", HASH_SENHA);
+      sessionStorage.setItem("arjoreSenha", campo.value.trim());
       liberar();
     } else {
       document.getElementById("erro").textContent = "Senha incorreta.";

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ARJORE 2026 – Revelação dos Vencedores</title>
+<link rel="icon" type="image/png" href="logo-arjore.png">
+<style>
+  :root { --ouro1:#f6d98a; --ouro2:#d9a441; --ouro3:#a8741f; --noite:#070b1c; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif; color: #fff;
+    background: var(--noite) url("evento-arjore.jpg") center/cover no-repeat fixed;
+    display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; overflow-x: hidden;
+  }
+  body::before { content:""; position: fixed; inset: 0; background: radial-gradient(ellipse at center, rgba(7,11,28,.75), rgba(7,11,28,.95) 80%); }
+  #holofote { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s;
+    background: radial-gradient(circle at 50% 45%, rgba(246,217,138,.30), transparent 55%); }
+  #holofote.on { opacity: 1; }
+  canvas { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .palco { position: relative; width: 100%; max-width: 960px; text-align: center; z-index: 2; }
+  .ouro { background: linear-gradient(180deg, var(--ouro1), var(--ouro2) 55%, var(--ouro3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cartao { background: rgba(10,16,42,.78); border: 1px solid rgba(217,164,65,.55); border-radius: 18px; padding: 30px 26px;
+    box-shadow: 0 0 0 4px rgba(217,164,65,.12), 0 20px 60px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+  .logo { max-width: 200px; width: 50%; height: auto; display: block; margin: 0 auto 8px; }
+  .selo { letter-spacing: .28em; text-transform: uppercase; font-size: .85rem; color: var(--ouro1); margin: 0 0 8px; }
+  h1 { font-size: clamp(1.4rem, 4vw, 2.3rem); margin: 0 0 10px; line-height: 1.2; }
+  .divisor { height: 2px; width: 55%; margin: 14px auto 20px; background: linear-gradient(90deg, transparent, var(--ouro2), transparent); }
+  .contagem { font-size: clamp(6rem, 28vw, 14rem); line-height: 1; font-weight: 700; margin: 10px 0; animation: pulso 1s ease-in-out infinite; }
+  @keyframes pulso { 0% { transform: scale(.85); opacity: .5; } 40% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: .9; } }
+  .suspense { font-style: italic; color: #e8dcc0; font-size: clamp(1rem, 2.8vw, 1.4rem); min-height: 1.6em; }
+  .vencedor-rotulo { letter-spacing: .3em; text-transform: uppercase; color: var(--ouro1); font-size: clamp(.9rem, 2.4vw, 1.2rem); margin: 0 0 10px; }
+  .vencedor { font-size: clamp(1.6rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; margin: 6px 0 10px; animation: surge 1.2s cubic-bezier(.2,.9,.3,1.2) both; }
+  .detalhe { color: #e8dcc0; font-size: clamp(1rem, 2.4vw, 1.35rem); margin: 0; animation: surge 1.6s ease both; }
+  @keyframes surge { from { transform: scale(.6); opacity: 0; filter: blur(10px); } to { transform: none; opacity: 1; filter: none; } }
+  button { margin-top: 24px; padding: 14px 34px; font-size: clamp(1rem, 2.6vw, 1.3rem); font-weight: 700; cursor: pointer; border: 0; border-radius: 12px; color: #2a1c05; font-family: inherit;
+    background: linear-gradient(180deg, var(--ouro1), var(--ouro2) 60%, var(--ouro3)); }
+  button.sec { background: none; border: 1px solid rgba(217,164,65,.6); color: var(--ouro1); font-size: .9rem; padding: 8px 16px; font-weight: 400; margin-top: 14px; }
+  input[type=password] { width: 100%; max-width: 320px; padding: 13px; font-size: 1.05rem; text-align: center; border-radius: 10px; border: 1px solid var(--ouro2); background: rgba(255,255,255,.08); color: #fff; outline: none; }
+  .erro { color: #ff9a92; min-height: 1.3em; margin: 10px 0 0; }
+  .lista { text-align: left; margin: 0; padding: 0; list-style: none; }
+  .lista li { padding: 12px 0; border-bottom: 1px solid rgba(217,164,65,.25); }
+  .lista li:last-child { border: 0; }
+  .lista small { display: block; letter-spacing: .12em; text-transform: uppercase; color: var(--ouro1); font-size: .75rem; }
+  .lista b { font-size: clamp(1rem, 2.6vw, 1.3rem); }
+  .ensaio { position: fixed; top: 8px; right: 12px; z-index: 6; font-size: .75rem; color: #ff9a92; font-family: sans-serif; }
+  .voltar { position: fixed; top: 8px; left: 12px; z-index: 6; font-size: .8rem; color: var(--ouro1); font-family: sans-serif; text-decoration: none; opacity: .7; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="holofote"></div>
+<canvas id="confete"></canvas>
+<a class="voltar" href="qrcode.html">← QR Code</a>
+<div class="ensaio" id="ensaio" hidden>MODO ENSAIO – dados fictícios</div>
+
+<div class="palco">
+  <section id="bloqueio" class="cartao" style="max-width:460px;margin:0 auto" hidden>
+    <img class="logo" src="logo-arjore.png" alt="ARJORE" onerror="this.style.display='none'">
+    <p class="selo">Área restrita</p>
+    <h1 class="ouro">Resultados</h1>
+    <div class="divisor"></div>
+    <form id="formSenha">
+      <input type="password" id="senha" placeholder="Senha" autocomplete="off">
+      <br><button type="submit">Entrar</button>
+      <p class="erro" id="erro"></p>
+    </form>
+  </section>
+
+  <section id="tela" class="cartao" hidden></section>
+</div>
+
+<script>
+  const ENVIO_URL = "https://script.google.com/macros/s/AKfycbw8M17C9coVbp0KmtMA3dDRq3nwS5zfJpBKR9P0UBX_MgpvAOaP9kY6F-3t65ajQpIN/exec";
+  const CATEGORIAS = [
+    { chave: "nacional",      titulo: "Título Destaque Nacional de Jornalismo – Rondônia 2026" },
+    { chave: "estadual",      titulo: "Título Destaque Estadual de Jornalismo – Rondônia 2026" },
+    { chave: "cobertura",     titulo: "Título Melhor Cobertura Jornalística de Rondônia – 2026" },
+    { chave: "institucional", titulo: "Título Melhor Matéria Jornalística Institucional de Rondônia – 2026" }
+  ];
+  const FRASES = ["Os votos foram contados…", "A emoção está no ar…", "E o vencedor é…", "Prepare-se…", "Um instante…"];
+  const ENSAIO = new URLSearchParams(location.search).has("ensaio");
+
+  const $ = id => document.getElementById(id);
+  const tela = $("tela");
+  let senha = sessionStorage.getItem("arjoreSenha") || "";
+  let dados = null;           // { nacional: {opcao: n}, ... }
+  let indice = 0;             // categoria atual
+  let ocupado = false;
+  const vencedores = [];
+
+  // ---------- dados ----------
+  async function carregar() {
+    if (ENSAIO) {
+      const falso = {};
+      CATEGORIAS.forEach(c => { falso[c.chave] = {
+        ["Opção A – Veículo Exemplo | “Reportagem " + c.chave + " A”"]: 10 + Math.floor(Math.random()*30),
+        ["Opção B – Veículo Exemplo | “Reportagem " + c.chave + " B”"]: 10 + Math.floor(Math.random()*30),
+        ["Opção C – Veículo Exemplo | “Reportagem " + c.chave + " C”"]: 10 + Math.floor(Math.random()*30) }; });
+      return { ok: true, resultado: falso };
+    }
+    const r = await fetch(ENVIO_URL + "?chave=" + encodeURIComponent(senha), { cache: "no-store" });
+    return r.json();
+  }
+  function vencedoresDe(contagem) {
+    const itens = Object.entries(contagem || {});
+    if (!itens.length) return [];
+    const max = Math.max(...itens.map(i => i[1]));
+    return itens.filter(i => i[1] === max).map(i => i[0]);
+  }
+
+  // ---------- telas ----------
+  function cabecalho(rotulo) {
+    return `<img class="logo" src="logo-arjore.png" alt="ARJORE" onerror="this.style.display='none'">
+      <p class="selo">${rotulo}</p>`;
+  }
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+  function telaCategoria() {
+    const c = CATEGORIAS[indice];
+    $("holofote").classList.remove("on");
+    tela.innerHTML = `${cabecalho("Categoria " + (indice+1) + " de " + CATEGORIAS.length)}
+      <h1 class="ouro">${esc(c.titulo)}</h1><div class="divisor"></div>
+      <p class="suspense">Pressione para revelar o vencedor</p>
+      <button id="revelar">Revelar vencedor</button>`;
+    $("revelar").onclick = revelar;
+  }
+
+  async function revelar() {
+    if (ocupado) return; ocupado = true;
+    const c = CATEGORIAS[indice];
+    // busca dados atualizados durante o suspense
+    const busca = carregar().then(r => { if (r.ok) dados = r.resultado; return r; }).catch(() => ({ ok: false }));
+    $("holofote").classList.add("on");
+    for (let n = 5; n >= 1; n--) {
+      tela.innerHTML = `${cabecalho("Categoria " + (indice+1))}
+        <h1 class="ouro" style="font-size:clamp(1.1rem,3vw,1.6rem)">${esc(c.titulo)}</h1>
+        <div class="contagem ouro">${n}</div>
+        <p class="suspense">${FRASES[5-n]}</p>`;
+      tom(n === 1 ? 880 : 440);
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    await busca;
+    const ganhadores = dados ? vencedoresDe(dados[c.chave]) : [];
+    vencedores[indice] = ganhadores;
+    mostrarVencedor(c, ganhadores);
+    ocupado = false;
+  }
+
+  function partes(texto) {
+    const i = texto.indexOf(" | ");
+    return i < 0 ? [texto, ""] : [texto.slice(0, i), texto.slice(i + 3)];
+  }
+
+  function mostrarVencedor(c, ganhadores) {
+    const ultimo = indice === CATEGORIAS.length - 1;
+    let corpo;
+    if (!ganhadores.length) {
+      corpo = `<p class="vencedor ouro">Sem votos registrados</p>`;
+    } else {
+      corpo = ganhadores.map(g => { const [a, b] = partes(g);
+        return `<p class="vencedor ouro">${esc(a)}</p>${b ? `<p class="detalhe">${esc(b)}</p>` : ""}`; }).join('<div class="divisor"></div>');
+    }
+    tela.innerHTML = `${cabecalho("Categoria " + (indice+1) + " de " + CATEGORIAS.length)}
+      <p class="suspense" style="margin:0 0 8px">${esc(c.titulo)}</p>
+      <p class="vencedor-rotulo">${ganhadores.length > 1 ? "Empate! Vencedores" : "🏆 Vencedor"}</p>
+      <div class="divisor" style="margin-top:0"></div>${corpo}
+      <button id="prox">${ultimo ? "Ver todos os vencedores" : "Próxima categoria"}</button>`;
+    $("prox").onclick = () => { if (ultimo) telaFinal(); else { indice++; telaCategoria(); } };
+    if (ganhadores.length) { confete(); fanfarra(); }
+  }
+
+  function telaFinal() {
+    $("holofote").classList.add("on");
+    tela.innerHTML = `${cabecalho("12º Encontro ARJORE de Comunicação")}
+      <h1 class="ouro">Vencedores 2026</h1><div class="divisor"></div>
+      <ul class="lista">${CATEGORIAS.map((c, i) => `<li><small>${esc(c.titulo)}</small>
+        <b>${(vencedores[i] || []).map(v => esc(partes(v)[0])).join(" / ") || "—"}</b></li>`).join("")}</ul>
+      <button class="sec" id="reiniciar">Voltar ao início</button>`;
+    $("reiniciar").onclick = () => { indice = 0; vencedores.length = 0; telaCategoria(); };
+    confete();
+  }
+
+  // ---------- som e confete ----------
+  let audio;
+  function tom(freq, dur = .25, vol = .15) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = freq; o.type = "triangle"; g.gain.value = vol;
+      g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + dur);
+      o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+    } catch (e) {}
+  }
+  function fanfarra() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tom(f, .5, .18), i * 140)); }
+
+  const cv = $("confete"), cx = cv.getContext("2d");
+  let pecas = [], anim = false;
+  function ajusta() { cv.width = innerWidth; cv.height = innerHeight; }
+  addEventListener("resize", ajusta); ajusta();
+  function confete() {
+    const cores = ["#f6d98a", "#d9a441", "#a8741f", "#ffffff", "#fff2c2"];
+    for (let i = 0; i < 160; i++) pecas.push({ x: Math.random()*cv.width, y: -20 - Math.random()*cv.height*.5, vx: (Math.random()-.5)*3,
+      vy: 2 + Math.random()*4, s: 5 + Math.random()*7, r: Math.random()*6, vr: (Math.random()-.5)*.3, c: cores[i % cores.length] });
+    if (!anim) { anim = true; requestAnimationFrame(quadro); }
+  }
+  function quadro() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    pecas.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+      cx.fillStyle = p.c; cx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); cx.restore(); });
+    pecas = pecas.filter(p => p.y < cv.height + 20);
+    if (pecas.length) requestAnimationFrame(quadro); else { anim = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+
+  // ---------- entrada ----------
+  async function iniciar() {
+    $("bloqueio").hidden = true;
+    tela.hidden = false;
+    tela.innerHTML = `${cabecalho("Carregando")}<p class="suspense">Contando os votos…</p>`;
+    try {
+      const r = await carregar();
+      if (!r.ok) throw new Error(r.erro || "falha");
+      dados = r.resultado;
+      sessionStorage.setItem("arjoreSenha", senha);
+      telaCategoria();
+    } catch (e) {
+      sessionStorage.removeItem("arjoreSenha");
+      tela.hidden = true; $("bloqueio").hidden = false;
+      $("erro").textContent = "Acesso negado ou sem conexão com a planilha.";
+    }
+  }
+  if (ENSAIO) $("ensaio").hidden = false;
+  $("formSenha").addEventListener("submit", e => { e.preventDefault(); senha = $("senha").value.trim(); iniciar(); });
+  if (ENSAIO || senha) iniciar(); else $("bloqueio").hidden = false;
+
+  // teclas (controle de apresentação): espaço / enter / seta direita
+  addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "Enter"].includes(e.key) && !tela.hidden && document.activeElement.tagName !== "INPUT") {
+      const b = $("revelar") || $("prox"); if (b) { e.preventDefault(); b.click(); }
+    }
+  });
+</script>
+</body>
+</html>
